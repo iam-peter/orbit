@@ -4,6 +4,11 @@ A browser-based logo studio for creating and animating radial logos. Customize a
 
 [Open Orbit on GitHub Pages](https://iam-peter.github.io/orbit/)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img alt="Orbit editor with a three-arm logo on the canvas and the inspector panel on the right" src="docs/screenshot-light.png">
+</picture>
+
 ## Development
 
 Use Node 22.12 or newer (Node 22 is specified in `.nvmrc`).
