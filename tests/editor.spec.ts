@@ -257,9 +257,13 @@ test('color picker edits shared outlines, individual fills and background withou
   await page.getByRole('button', { name: 'Arm outline color', exact: true }).click()
   const picker = page.getByRole('dialog', { name: 'Arm outline color picker' })
   await expect(picker).toBeVisible()
+  const outlineHex = picker.getByRole('textbox', { name: 'Arm outline color hex' })
+  const initialOutline = await outlineHex.inputValue()
   await picker.getByRole('slider', { name: 'Hue', exact: true }).focus()
   await page.keyboard.press('ArrowRight')
-  await picker.getByRole('textbox', { name: 'Arm outline color hex' }).fill('#e24a67')
+  // The picker reports hue changes from an effect; typing before that lands lets it overwrite the hex.
+  await expect(outlineHex).not.toHaveValue(initialOutline)
+  await outlineHex.fill('#e24a67')
   await expect(page.locator('.logo-preview g[stroke="#e24a67"]')).toHaveCount(3)
   const bounds = await picker.boundingBox()
   const viewport = page.viewportSize()!
